@@ -1,20 +1,18 @@
 # InferArch
 
-Inference roofline simulator. This is an educational baseline implementation in Python, not a hardware-validated simulator.
+Educational Python architecture reference model.
 
-## Architecture
+## Architecture and algorithm
 
-Operation count and byte traffic feed compute and bandwidth timing paths; their maximum estimates ideal overlapped latency.
+Operations and bytes → compute and memory timing → maximum latency
 
-```mermaid
-flowchart LR
- A[Workload or request] --> B[Architecture model]
- B --> C[State or timing result]
+```text
+Operations and bytes → compute and memory timing → maximum latency
 ```
 
-## Quick start
+## Run locally
 
-Requires Python 3.10+; no third-party dependencies.
+Python 3.10 or newer; standard library only.
 
 ```bash
 git clone https://github.com/Skanda-Mandya-Kumar/InferArch.git
@@ -23,21 +21,14 @@ python demo.py
 python -m unittest discover -v
 ```
 
-## Example
+## Files and configuration
 
-```python
-from model import roofline
-print(roofline(10**12,10**9,10**13,10**11))
-```
+- model.py: simulation API; parameters are passed through constructors or functions.
+- demo.py: example workload; modify its arguments to explore the model.
+- test_model.py: deterministic reference test.
+- docs/architecture.md: planned broader design.
+- .github/workflows/tests.yml: CI test configuration.
 
-## Repository layout
+## Scope and limitations
 
-- `model.py`: reference model and public API.
-- `demo.py`: executable example; edit inputs to explore behavior.
-- `test_model.py`: deterministic reference test.
-- `docs/architecture.md`: broader planned architecture and metrics.
-- `.github/workflows/tests.yml`: automated unit-test workflow.
-
-## Limitations and future work
-
-No transformer layer scheduler, tiling or KV cache timing yet. No benchmark or hardware validation is claimed. The architecture document describes the broader intended scope, not implemented features.
+Ideal overlap roofline; no transformer scheduling or KV cache model. No benchmarking or hardware validation is claimed. Broader architecture features are planned, not implemented.
